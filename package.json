@@ -1,0 +1,18 @@
+{
+  "name": "bfs-temp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:sap-login": "playwright test tests/sap-login.spec.ts --project=chromium",
+    "test:sap-po": "playwright test tests/sap-purchase-order.spec.ts --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "npm:@playwright-sap/test@^1.1.6",
+    "@types/node": "^26.2.0"
+  }
+}
