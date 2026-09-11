@@ -5,8 +5,11 @@ import { ManagePurchaseOrdersPage } from '../src/pages/manage-purchase-orders.pa
 import { CreatePurchaseOrderPage } from '../src/pages/create-purchase-order.page';
 import { ControlEvidence } from '../src/reporting/control-evidence';
 
-test('create a purchase order', async ({ page }, testInfo) => {
+test('create a purchase order', async ({ page: initialPage }, testInfo) => {
   test.setTimeout(sapEnvironment.uiTimeoutMs);
+  // Playwright-SAP's persistent-context recorder misses the initial page.
+  const page = await initialPage.context().newPage();
+  await initialPage.close();
   const evidence = new ControlEvidence();
   const launchpad = new SapLaunchpadPage(page);
   const managePurchaseOrders = new ManagePurchaseOrdersPage(page);
@@ -70,5 +73,15 @@ test('create a purchase order', async ({ page }, testInfo) => {
     });
   } finally {
     await evidence.attach(testInfo);
+    const video = page.video();
+    await page.close();
+    if (video) {
+      const videoPath = testInfo.outputPath('sap-purchase-order.webm');
+      await video.saveAs(videoPath);
+      await testInfo.attach('sap-purchase-order-video', {
+        path: videoPath,
+        contentType: 'video/webm',
+      });
+    }
   }
 });
